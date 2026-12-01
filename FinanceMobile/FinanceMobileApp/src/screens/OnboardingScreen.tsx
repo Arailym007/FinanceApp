@@ -10,17 +10,42 @@ import {
 type Props = {
   onNext?: () => void;
   onSkip?: () => void;
+  navigation?: {
+    navigate: (name: string) => void;
+  };
 };
 
 export default function OnboardingScreen({
   onNext,
   onSkip,
+  navigation,
 }: Props) {
+  const handleNext = () => {
+    if (onNext) {
+      onNext();
+    } else if (navigation) {
+      navigation.navigate('OnboardingSecond');
+    }
+    console.log('Onboarding 1 -> Onboarding 2');
+  };
+
+  const handleSkip = () => {
+    if (onSkip) {
+      onSkip();
+    } else if (navigation) {
+      navigation.navigate('Login');
+    }
+  };
+
   return (
     <View style={styles.container}>
       <StatusBar barStyle="dark-content" />
 
-      <TouchableOpacity style={styles.skip} onPress={onSkip}>
+      <TouchableOpacity
+        style={styles.skip}
+        onPress={handleSkip}
+        activeOpacity={0.7}
+      >
         <Text style={styles.skipText}>Өткізіп жіберу</Text>
       </TouchableOpacity>
 
@@ -28,6 +53,7 @@ export default function OnboardingScreen({
         <Text style={styles.title}>
           Қаржыңызды оңай басқарыңыз
         </Text>
+
         <Text style={styles.subtitle}>
           Кірістер мен шығыстарды бір жерден бақылаңыз.
           Ақшаңызды тиімді жоспарлаңыз.
@@ -38,9 +64,11 @@ export default function OnboardingScreen({
         <View style={styles.circle}>
           <Text style={styles.emoji}>💰</Text>
         </View>
+
         <View style={styles.coin1}>
           <Text style={styles.coinText}>₸</Text>
         </View>
+
         <View style={styles.coin2}>
           <Text style={styles.coinText}>₸</Text>
         </View>
@@ -52,7 +80,11 @@ export default function OnboardingScreen({
           <View style={styles.dot} />
         </View>
 
-        <TouchableOpacity style={styles.button} onPress={onNext}>
+        <TouchableOpacity
+          style={styles.button}
+          onPress={handleNext}
+          activeOpacity={0.8}
+        >
           <Text style={styles.buttonText}>Келесі</Text>
         </TouchableOpacity>
 
@@ -70,19 +102,23 @@ const styles = StyleSheet.create({
     paddingTop: 55,
     paddingBottom: 35,
   },
+
   skip: {
     alignSelf: 'flex-end',
     padding: 10,
   },
+
   skipText: {
     color: '#174B49',
     fontSize: 14,
     fontWeight: '600',
   },
+
   top: {
     alignItems: 'center',
     marginTop: 35,
   },
+
   title: {
     color: '#174B49',
     fontSize: 27,
@@ -90,6 +126,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     lineHeight: 35,
   },
+
   subtitle: {
     color: '#245E54',
     fontSize: 15,
@@ -98,12 +135,14 @@ const styles = StyleSheet.create({
     marginTop: 15,
     paddingHorizontal: 10,
   },
+
   illustration: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
     position: 'relative',
   },
+
   circle: {
     width: 230,
     height: 230,
@@ -112,9 +151,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+
   emoji: {
     fontSize: 105,
   },
+
   coin1: {
     position: 'absolute',
     top: '28%',
@@ -126,6 +167,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+
   coin2: {
     position: 'absolute',
     bottom: '25%',
@@ -137,31 +179,37 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+
   coinText: {
     color: '#9B7621',
     fontSize: 25,
     fontWeight: 'bold',
   },
+
   bottom: {
     alignItems: 'center',
   },
+
   dots: {
     flexDirection: 'row',
     gap: 9,
     marginBottom: 25,
   },
+
   activeDot: {
     width: 22,
     height: 9,
     borderRadius: 5,
     backgroundColor: '#174B49',
   },
+
   dot: {
     width: 9,
     height: 9,
     borderRadius: 5,
     backgroundColor: '#D9F4E8',
   },
+
   button: {
     width: '100%',
     height: 55,
@@ -170,11 +218,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+
   buttonText: {
     color: '#174B49',
     fontSize: 17,
     fontWeight: 'bold',
   },
+
   page: {
     color: '#245E54',
     marginTop: 15,
